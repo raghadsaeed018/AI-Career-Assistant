@@ -1,12 +1,17 @@
+'''RESUME ENHANCER!!!!'''
+
 # Import necessary packages
 from ibm_watson_machine_learning.foundation_models import Model
 import gradio as gr
 
+watsonx_API = "W_eq1u5pqfz6HvAT79hiaDWW-QpPm0UrnEvDotSqIcVD" # below is the instruction how to get them
+project_id= "d3a65f83-2618-4ed3-a3c7-abcaa76bf5e1" # like "0blahblah-000-9999-blah-99bla0hblah0"
 
 model_id = "meta-llama/llama-2-13b-chat"  # Directly specifying the LLAMA2 model
 
 # Set credentials to use the model
 my_credentials = {
+    'apikey': watsonx_API,
     "url": "https://us-south.ml.cloud.ibm.com"
 }
 
