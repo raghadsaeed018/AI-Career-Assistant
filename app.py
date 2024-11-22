@@ -69,7 +69,10 @@ def generate_cover_letter():
 
         generated_response = model.generate(prompt)
         cover_letter = generated_response["results"][0]["generated_text"]
-        return render_template('cover_letter.html', cover_letter=cover_letter)
+        return jsonify({
+            'cover_letter': cover_letter
+        })
+        
     return render_template('cover_letter.html')
 
 # Career Advisor route
@@ -87,7 +90,10 @@ def generate_career_advice():
         
         generated_response = model.generate(prompt)
         career_advice = generated_response["results"][0]["generated_text"]
-        return render_template('career_advice.html', career_advice=career_advice)
+        return jsonify({
+            'career_advice': career_advice
+        })
+        
     return render_template('career_advice.html')
 
 if __name__ == "__main__":
