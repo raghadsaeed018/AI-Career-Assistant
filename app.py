@@ -6,6 +6,8 @@ import gradio as gr
 
 watsonx_API = "W_eq1u5pqfz6HvAT79hiaDWW-QpPm0UrnEvDotSqIcVD" # below is the instruction how to get them
 project_id= "d3a65f83-2618-4ed3-a3c7-abcaa76bf5e1" # like "0blahblah-000-9999-blah-99bla0hblah0"
+space_id = None
+verify = False
 
 model_id = "meta-llama/llama-2-13b-chat"  # Directly specifying the LLAMA2 model
 
@@ -17,12 +19,9 @@ my_credentials = {
 
 # Generation parameters
 gen_parms = {
-    "max_new_tokens": 512,  # Increased token limit for larger content
+    "max_new_tokens": 1024,  # Increased token limit for larger content
     "temperature": 0.7  # Adjusted for more creative variations
 }
-project_id = "skills-network"  # Specifying project_id as provided
-space_id = None
-verify = False
 
 # Initialize the model
 model = Model(model_id, my_credentials, gen_parms, project_id, space_id, verify)
