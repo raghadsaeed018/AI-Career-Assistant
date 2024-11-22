@@ -47,7 +47,10 @@ def polish_resume():
 
         generated_response = model.generate(prompt_use)
         polished_content = generated_response["results"][0]["generated_text"]
-        return render_template('polish_resume.html', polished_content=polished_content)
+        return jsonify({
+            'polished_content': polished_content
+        })
+        
     return render_template('polish_resume.html')
 
 # Cover Letter Generator route
