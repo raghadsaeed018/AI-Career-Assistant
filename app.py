@@ -3,6 +3,7 @@
 # Import necessary packages
 from ibm_watson_machine_learning.foundation_models import Model
 import gradio as gr
+import os
 
 watsonx_API = os.getenv("WATSONX_API")
 project_id= os.getenv("PROJECT_ID")
