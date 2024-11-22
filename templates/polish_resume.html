@@ -4,7 +4,7 @@
 
 {% block content %}
 <h1 class="text-center">Polish Your Resume</h1>
-<form method="POST" action="/polish_resume">
+<form id="polishResumeForm">
     <div class="form-group">
         <label for="position_name">Position Name</label>
         <input type="text" class="form-control" id="position_name" name="position_name" required>
@@ -20,15 +20,34 @@
     <button type="submit" class="btn btn-primary">Polish Resume</button>
 </form>
 
-{% if polished_content %}
-<div class="mt-5 p-4 bg-light border rounded">
+<div id="response-area" class="mt-5 p-4 bg-light border rounded">
     <h3>Polished Resume:</h3>
-    <pre>{{ polished_content }}</pre>
+    <pre id="polished-content">Generated content will appear here.</pre>
 </div>
-{% else %}
-<div class="mt-5 p-4 bg-light border rounded">
-    <h3>Polished Resume:</h3>
-    <pre>Generated content will appear here.</pre>
-</div>
-{% endif %}
+
+<script>
+    $(document).ready(function () {
+        $("#polishResumeForm").submit(function (event) {
+            event.preventDefault();  // Prevent default form submission
+            showLoading();  // Show loading spinner
+
+            var formData = $(this).serialize();  // Serialize form data
+
+            $.ajax({
+                url: '/polish_resume',  // Flask endpoint
+                method: 'POST',
+                data: formData,
+                success: function(response) {
+                    // Populate the response content
+                    $('#polished-content').text(response.polished_content);
+                    hideLoading();  // Hide loading spinner
+                },
+                error: function() {
+                    $('#polished-content').text('Error: Unable to process your request.');
+                    hideLoading();  // Hide loading spinner
+                }
+            });
+        });
+    });
+</script>
 {% endblock %}
