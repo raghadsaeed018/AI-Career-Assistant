@@ -14,7 +14,7 @@ model_id = "meta-llama/llama-2-13b-chat"  # Directly specifying the LLAMA2 model
 # Set credentials to use the model
 my_credentials = {
     'apikey': watsonx_API,
-    "url": "https://us-south.ml.cloud.ibm.com"
+    "url": "https://eu-de.ml.cloud.ibm.com"
 }
 
 # Generation parameters
