@@ -87,5 +87,5 @@ def generate_career_advice():
         return render_template('career_advice.html', career_advice=career_advice)
     return render_template('career_advice.html')
 
-if __name__ == '__main__':
-    app.run(debug=True)
+if __name__ == "__main__":
+    app.run(port=7860, host='0.0.0.0', debug=False)
