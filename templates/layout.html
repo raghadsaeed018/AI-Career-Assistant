@@ -6,6 +6,7 @@
     <title>{% block title %}AI Career Assistant{% endblock %}</title>
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 <body>
     <nav class="navbar navbar-expand-lg navbar-light bg-light">
@@ -24,5 +25,22 @@
     <footer class="text-center py-4 bg-light">
         <p>&copy; 2024 AI Career Assistant. All Rights Reserved.</p>
     </footer>
+
+    <div id="loading-spinner" class="text-center" style="display: none;">
+        <div class="spinner-border text-primary" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+        <p>Processing your request...</p>
+    </div>
+    
+    <script>
+        function showLoading() {
+            document.getElementById("loading-spinner").style.display = "block";
+        }
+
+        function hideLoading() {
+            document.getElementById("loading-spinner").style.display = "none";
+        }
+    </script>
 </body>
 </html>
