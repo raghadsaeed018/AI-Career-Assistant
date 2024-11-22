@@ -1,36 +1,34 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Get Career Advice</title>
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-    <div class="container">
-        <h1 class="my-5">Get Career Advice</h1>
-        <form method="POST" action="/career_advice">
-            <div class="form-group">
-                <label for="position_applied">Position Applied For</label>
-                <input type="text" class="form-control" id="position_applied" name="position_applied" placeholder="Enter the position you are applying for..." required>
-            </div>
-            <div class="form-group">
-                <label for="job_description">Job Description</label>
-                <textarea class="form-control" id="job_description" name="job_description" rows="5" placeholder="Paste the job description here..." required></textarea>
-            </div>
-            <div class="form-group">
-                <label for="resume_content">Resume Content</label>
-                <textarea class="form-control" id="resume_content" name="resume_content" rows="5" placeholder="Paste your resume content here..." required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary">Get Advice</button>
-        </form>
-        {% if career_advice %}
-        <h3 class="mt-4">Career Advice:</h3>
-        <div class="border rounded p-3 bg-light">
-            <pre>{{ career_advice }}</pre>
-        </div>
-        {% endif %}
-        <a href="/" class="btn btn-secondary mt-3">Back to Home</a>
+{% extends "layout.html" %}
+
+{% block title %}Career Advice{% endblock %}
+
+{% block content %}
+<h1 class="text-center">Get Career Advice</h1>
+<form method="POST" action="/generate_career_advice">
+    <div class="form-group">
+        <label for="position_applied">Position Applied For</label>
+        <input type="text" class="form-control" id="position_applied" name="position_applied" required>
     </div>
-</body>
-</html>
+    <div class="form-group">
+        <label for="job_description">Job Description</label>
+        <textarea class="form-control" id="job_description" name="job_description" rows="4" required></textarea>
+    </div>
+    <div class="form-group">
+        <label for="resume_content">Resume Content</label>
+        <textarea class="form-control" id="resume_content" name="resume_content" rows="4" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Get Advice</button>
+</form>
+
+{% if career_advice %}
+<div class="mt-5 p-4 bg-light border rounded">
+    <h3>Career Advice:</h3>
+    <pre>{{ career_advice }}</pre>
+</div>
+{% else %}
+<div class="mt-5 p-4 bg-light border rounded">
+    <h3>Career Advice:</h3>
+    <pre>Generated content will appear here.</pre>
+</div>
+{% endif %}
+{% endblock %}
