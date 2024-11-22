@@ -1,3 +1,3 @@
 gradio
-ibm_watsom_machine_learning
+ibm_watson_machine_learning
 pandas
