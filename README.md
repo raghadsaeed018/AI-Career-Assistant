@@ -1,13 +1,5 @@
----
-title: Career Guide
-emoji: 👁
-colorFrom: pink
-colorTo: purple
-sdk: gradio
-sdk_version: 5.6.0
-app_file: app.py
-pinned: false
-short_description: AI career guide- resume enhancer & cover letter generato
----
+# Career Guide with AI Integration 
+
+✨ Developed a comprehensive career guidance tool featuring resume enhancement, cover letter generation, and career advice using IBM WML library. 
 
 Check out the configuration reference at https://huggingface.co/docs/hub/spaces-config-reference
